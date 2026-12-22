@@ -1,4 +1,4 @@
-# Milot — La Familia Grande
+# Milot — Livre de famille
 
 Livre de famille interactif des Milot (Deneuvre, Baccarat, Nancy, Sarrebruck, Paris) et de l'ascendance de Carmejane de Vesc, jusqu'au marquisat d'Alérame (967).
 Offert à Laurence Renondin, née Milot, pour Noël 2026.
