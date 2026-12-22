@@ -1,0 +1,29 @@
+{
+  "name": "Milot — La Familia Grande",
+  "short_name": "Milot",
+  "description": "Livre de famille interactif : la famille Milot de Deneuvre et Baccarat à Paris, et l’ascendance de Carmejane jusqu’au Xe siècle.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#1f3a5f",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
