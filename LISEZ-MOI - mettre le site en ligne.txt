@@ -1,4 +1,4 @@
-FAMILLE MILOT — LIVRE DE FAMILLE
+MILOT — LA FAMILIA GRANDE · LIVRE DE FAMILLE
 Mettre le site en ligne pour que la famille l'installe comme une application
 ===========================================================================
 
@@ -12,7 +12,7 @@ première visite).
 
 AVANT TOUT — le livre dans Claude
 ----------------------------------
-Le livre est aussi consultable dans Claude (page « Famille Milot —
+Le livre est aussi consultable dans Claude (page « Milot — La Familia Grande —
 généalogie »). Par défaut, il n'est visible que par vous : pour
 l'ouvrir à la famille, utilisez le menu Partager de la page dans Claude
 et choisissez « Toute personne disposant du lien ». Dans la fenêtre de
@@ -49,7 +49,7 @@ OPTION 3 — Ordinateur sans mise en ligne
 -----------------------------------------
 Double-cliquez sur index.html : le site s'ouvre dans le navigateur, sans
 connexion. Pour l'envoyer par mail, préférez le fichier unique
-« Famille Milot - livre de famille.html » (tout est dedans).
+« Milot — La Familia Grande - livre de famille.html » (tout est dedans).
 
 Si vous connectez votre compte GitHub à Claude (Paramètres → Connecteurs),
 Claude peut faire l'option 1 à votre place.
