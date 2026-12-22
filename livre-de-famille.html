@@ -1224,7 +1224,7 @@ add("jean_christophe", {n:"Jean-Christophe", f:"Renondin", s:"M", tag:"renondin"
 
 /* ---------- Génération 9 ---------- */
 for (const [id, n] of [["tristan","Tristan"],["astrid","Astrid"],["henri_r","Henri"],["alexis","Alexis"]]) {
-  add(id, {n, f:"Renondin", s:"", tag:"enfant", gen:10, par:["laurence","jean_christophe"],
+  add(id, {n, f:"Renondin", s:id==="astrid"?"F":"M", tag:"enfant", gen:10, par:["jean_christophe","laurence"],
     notes:[`${n} Renondin, ${id==="astrid"?"fille":"fils"} de Laurence Milot et de Jean-Christophe Renondin — neuvième génération depuis Jean Milot, couvreur à Deneuvre vers 1755. Dates et détails à compléter par la famille.`], src:[]});
 }
 
@@ -2257,8 +2257,10 @@ function openFiche(id){
   let fam = "";
   if (p.par) {
     const pt = p.ptext || ["",""];
-    if (p.par[0] || pt[0]) fam += `<li><span>Père : ${p.par[0] ? pl(p.par[0]) : esc(pt[0])}</span><span class="r">${p.probPar?"filiation à confirmer":"parents"}</span></li>`;
-    if (p.par[1] || pt[1]) fam += `<li><span>Mère : ${p.par[1] ? pl(p.par[1]) : esc(pt[1])}</span><span class="r"></span></li>`;
+    let pa0 = p.par[0], pa1 = p.par[1];
+    if (pa0 && pa1 && P[pa0] && P[pa1] && P[pa0].s === "F" && P[pa1].s === "M") { const t_ = pa0; pa0 = pa1; pa1 = t_; }
+    if (pa0 || pt[0]) fam += `<li><span>Père : ${pa0 ? pl(pa0) : esc(pt[0])}</span><span class="r">${p.probPar?"filiation à confirmer":"parents"}</span></li>`;
+    if (pa1 || pt[1]) fam += `<li><span>Mère : ${pa1 ? pl(pa1) : esc(pt[1])}</span><span class="r"></span></li>`;
   }
   sp.forEach(u => {
     const who = u.c ? pl(u.c) : (u.cText ? esc(u.cText) : "");
