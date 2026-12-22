@@ -124,7 +124,22 @@ h3.st{font-family:var(--serif);font-weight:600;font-size:22px;margin:28px 0 10px
 .fiche-back.open{display:block}
 .fiche{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:#fff;z-index:60;transform:translateX(102%);transition:transform .25s ease;box-shadow:-20px 0 50px rgba(28,32,48,.18);overflow:auto;display:flex;flex-direction:column}
 .fiche.open{transform:translateX(0)}
-.fiche .top{padding:22px 26px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfaf6,#fff);position:sticky;top:0;z-index:5}
+.fiche .top{padding:22px 26px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfaf6,#fff);position:sticky;top:0;z-index:5;overflow:hidden;flex:none}
+.fiche .top>*{position:relative;z-index:1}
+.fiche .top .fbg{position:absolute;inset:-40px;z-index:0;background-size:cover;background-position:center;filter:blur(28px) saturate(.8);opacity:.22;pointer-events:none}
+.fiche .top .fbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(251,250,246,.2),rgba(255,255,255,.9))}
+.fiche .top.withfav{padding-right:120px}
+.fiche .top:has(.fav.sigv){padding-right:172px}
+.fiche .top .fav{position:absolute;right:26px;top:62px;width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 24px -10px rgba(28,32,48,.5);background:#fff;animation:fav-in .6s cubic-bezier(.2,.75,.25,1) both}
+.fiche .top .fav.docv,.fiche .top .fav.lieuv{border-radius:14px}
+.fiche .top .fav.docv{filter:sepia(.15) contrast(1.05)}
+.fiche .top .fav.sigv{width:120px;height:52px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:#fffdf8;box-shadow:0 8px 20px -12px rgba(28,32,48,.4)}
+@keyframes fav-in{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+.fiche .body>*{animation:body-in .55s cubic-bezier(.2,.75,.25,1) both}
+.fiche .body>*:nth-child(1){animation-delay:.05s}.fiche .body>*:nth-child(2){animation-delay:.1s}.fiche .body>*:nth-child(3){animation-delay:.15s}.fiche .body>*:nth-child(4){animation-delay:.2s}.fiche .body>*:nth-child(5){animation-delay:.25s}.fiche .body>*:nth-child(6){animation-delay:.3s}.fiche .body>*:nth-child(n+7){animation-delay:.35s}
+@keyframes body-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:700px){.fiche .top.withfav{padding-right:96px}.fiche .top:has(.fav.sigv){padding-right:130px}.fiche .top .fav{width:62px;height:62px;right:18px;top:58px}.fiche .top .fav.sigv{width:96px;height:42px}}
+@media (prefers-reduced-motion: reduce){.fiche .top .fav,.fiche .body>*{animation:none}}
 .fiche .top .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue-2);margin-bottom:10px}
 .fiche .top .tag.allie{background:var(--gold-soft);color:#7a5a25}
 .fiche .top .tag.carmejane{background:var(--rose-soft);color:var(--rose)}
@@ -267,6 +282,14 @@ footer{max-width:1500px;margin:0 auto;padding:18px 24px 40px;color:var(--muted);
 .fiche figure.pic figcaption{font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.4}
 .node.asc .av{position:absolute;right:9px;top:9px;width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px rgba(28,32,48,.25)}
 .node.asc .nm.withav{padding-right:50px}
+.node .av{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 1px 4px rgba(28,32,48,.25);background:#fff}
+.node .nm.withav{padding-right:50px}
+.node .av.docv,.node .av.lieuv{border-radius:9px}
+.node .av.docv{filter:sepia(.18) contrast(1.05)}
+.node .av.sigv{width:66px;height:30px;border-radius:7px;object-fit:cover;object-position:center;border:1px solid var(--line);box-shadow:none;background:#fffdf8;filter:contrast(1.08)}
+.node .nm.withav:has(~ .av.sigv),.node:has(.av.sigv) .nm{padding-right:72px}
+.node.asc .av.sigv{width:70px;height:30px}
+.node:has(.av.sigv) .flag{right:auto;left:10px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin-top:14px}
 .gcard{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .gcard:hover,.gcard:focus{transform:translateY(-2px);box-shadow:var(--shadow);outline:none}
@@ -1117,7 +1140,7 @@ add("josephine_conroy", {n:"Marie Joséphine", short:"Joséphine Conroy", f:"Con
   un:[{c:"alexandre", d:"25 novembre 1919", y:1919, p:"Lépanges-sur-Vologne", ch:["pierre_1921","paul_1922","andre_1922","elisabeth_1926"]}],
   notes:["Fille de Jules Camille Conroy (1855-1919) et de Clémentine Marie Hatton (1860-1907). Appelée Joséphine."], src:[S_CH("marie+josephine","conroy")]});
 add("henri", {n:"Henri", f:"Milot", s:"M", tag:"milot", dir:true, gen:7, par:["emile","marie_josephine_reche"],
-  b:{d:"17 janvier 1890, à une heure du matin, rue des Cristalleries n° 27", y:1890, p:"Baccarat"}, d:{d:"22 septembre 1983, dans sa 94e année", y:1983, p:"Pont-à-Mousson (Thiaucourt, selon sa nécrologie)"}, deathPic:7,
+  b:{d:"17 janvier 1890, à une heure du matin, rue des Cristalleries n° 27", y:1890, p:"Baccarat"}, d:{d:"22 septembre 1983, dans sa 94e année", y:1983, p:"Pont-à-Mousson (Thiaucourt, selon sa nécrologie)"}, deathPic:7, avPic:3,
   job:"polytechnicien (X 1909) et ingénieur des Eaux et Forêts ; lieutenant d’infanterie 1914-1918 (152e, puis 414e RI), deux fois blessé, croix de guerre et Légion d’honneur ; ingénieur en Sarre, directeur général des Charbonnages de Sarre en 1945, secrétaire général de Sidélor",
   un:[{c:"jeanne_steff", d:"9 décembre 1921", y:1921, p:"Nancy", ch:["suzanne","francois","jean_pierre","anne_marie"]}],
   career:[[1906,"Élève des jésuites de Saint-Sigisbert à Nancy : prix de mathématiques (Revue de l’Institut catholique de Paris)."],
@@ -1199,7 +1222,9 @@ add("francoise_carmejane", {n:"Françoise (France) Marie Lucie Charlotte", short
          "Son ascendance — Carmejane-Pierredon, Revel du Perron de Vesc, des Isnards, La Baume-Suze, Tron de Bouchony — est détaillée dans le dossier « Portraits d’ancêtres » (version du 15 novembre 2026)."],
   src:[{t:"Arbre de Paul Darbois (darbois), Geneanet", u:GN("darbois","pierre","de+carmejane+vesc")}, {t:"J. Gallian, Généalogie des familles nobles : Carmejane-Pierredon", u:"http://jean.gallian.free.fr/comm2/Images/genealog/carmejane/p2a.pdf"}, S_MA("francois","milot")]});
 add("jean_pierre", {n:"Jean-Pierre", f:"Milot", s:"M", tag:"milot", gen:8, par:["henri","jeanne_steff"],
-  un:[{c:null, cText:"Chantal Tartanson", d:"", y:null, p:""}], notes:["Fils d’Henri Milot et de Jeanne Steff, marié à Chantal Tartanson. Dates non publiées."], src:[S_MA("jean+pierre","milot")]});
+  un:[{c:"chantal_tartanson", d:"", y:null, p:""}], notes:["Fils d’Henri Milot et de Jeanne Steff — « Jean » dans la nécrologie de son père —, marié à Chantal Tartanson. Dates non publiées."], src:[S_MA("jean+pierre","milot")]});
+add("chantal_tartanson", {n:"Chantal", f:"Tartanson", s:"F", tag:"allie", gen:8, d:{d:"", y:null, p:""}, un:[{c:"jean_pierre", d:"", y:null, p:""}],
+  notes:["Chantal Milot, née Tartanson, épouse de Jean-Pierre Milot, le fils cadet d’Henri et de Jeanne Steff ; belle-sœur de François, tante de Laurence. Décédée — date et lieu à compléter par la famille."], src:[]});
 add("anne_marie", {n:"Anne-Marie", f:"Milot", s:"F", tag:"milot", gen:8, par:["henri","jeanne_steff"], d:{d:"pendant la Seconde Guerre mondiale", y:null, p:"Thiaucourt"}, notes:["Fille d’Henri Milot et de Jeanne Steff, la plus jeune des quatre enfants. La nécrologie de son père (L’Est républicain, septembre 1983) la dit « décédée à Thiaucourt pendant la Seconde Guerre mondiale » — enfant ou très jeune fille. Dates non publiées."], src:[S_MA("anne+marie","milot")]});
 
 /* ---------- Génération 8 ---------- */
@@ -2024,6 +2049,16 @@ const world = $("#world"), canvas = $("#canvas");
 let scale = 1, tx = 0, ty = 0, treeW = 0, treeH = 0;
 const nodeEls = {};
 const label = p => p.short || (p.group ? p.n : (p.ph ? p.n : p.n + (p.f && p.f!=="Milot" ? " "+p.f : "")));
+// image d'identité d'une personne : portrait, sinon signature, sinon document, sinon (lignée directe) photo du lieu de naissance
+function avOf(p){
+  if (!p || p.group) return null;
+  if (p.face) return {src:p.face, cls:"", t:"portrait"};
+  if (p.pics && p.pics.length) { const g = p.pics[p.avPic !== undefined ? p.avPic : 0]; if (g && g.th) return {src:g.th, cls:" docv", t:"document"}; }
+  if (p.sig && p.sig.length && p.sig[0].src) return {src:p.sig[0].src, cls:" sigv", t:"signature"};
+  if (p.dir && p.b && p.b.p) { const pl_ = typeof placeOf === "function" ? placeOf(p.b.p) : null; const ph = pl_ && typeof placePhoto === "function" ? placePhoto(pl_.id) : null; if (ph) return {src:ph.th, cls:" lieuv", t:"lieu", pos:ph.pos}; }
+  return null;
+}
+const avHtml = p => { const a = avOf(p); return a ? `<img class="av${a.cls}" src="${a.src}" alt="" loading="lazy"${a.pos ? ` style="object-position:${a.pos}"` : ""}>` : ""; };
 const by = p => (p.b && p.b.y) || 9999;
 
 function layout(){
@@ -2128,7 +2163,8 @@ function renderTree(){
     const flag = id==="joseph_1800" ? `<span class="flag">cristallerie</span>` : (id==="jean" ? `<span class="flag">souche</span>` : (id==="henri" ? `<span class="flag">Eaux et Forêts</span>` : ""));
     const JOBS = {jean_louis_0:"maître couvreur", jean:"couvreur", jacques_louis:"charpentier", joseph_1800:"tailleur sur cristaux", joseph_1834:"cafetier", emile:"cafetier, conseiller municipal", henri:"polytechnicien, forestier", francois:"directeur de banque"};
     const jb = p.dir && JOBS[id] ? `<div class="jb">${esc(JOBS[id])}</div>` : "";
-    el.innerHTML = `${flag}${badge}<div class="nm">${esc(label(p))}</div><div class="dt">${esc(years(p))}${p.b && p.b.p && !p.group ? " · " + esc(p.b.p.replace(/ \(.*\)/,"")) : ""}</div>${jb}${spHtml}`;
+    const av = avHtml(p);
+    el.innerHTML = `${flag}${badge}${av}<div class="nm${av?" withav":""}">${esc(label(p))}</div><div class="dt">${esc(years(p))}${p.b && p.b.p && !p.group ? " · " + esc(p.b.p.replace(/ \(.*\)/,"")) : ""}</div>${jb}${spHtml}`;
     el.addEventListener("click", e => { const a = e.target.closest("[data-open]"); if (a) { e.preventDefault(); e.stopPropagation(); openFiche(a.dataset.open); return; } openFiche(id); });
     el.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); openFiche(id);} });
     world.appendChild(el); nodeEls[id] = el;
@@ -2237,7 +2273,8 @@ function openFiche(id){
   const sp = p.un || [];
   const kids = childrenOf(p);
   const sibs = siblings(p);
-  let h = `<div class="top"><button class="close" aria-label="Fermer">×</button>
+  const fav = avOf(p);
+  let h = `<div class="top${fav?" withfav":""}">${fav ? `<div class="fbg" style="background-image:url('${fav.src}')"></div><img class="fav${fav.cls}" src="${fav.src}" alt=""${fav.pos ? ` style="object-position:${fav.pos}"` : ""}>` : ""}<button class="close" aria-label="Fermer">×</button>
     <span class="tag ${p.tag}">${TAGS[p.tag]||esc(p.house||"")}${p.dir?" · lignée directe":""}${p.gen?` · génération ${p.gen}`:""}${p.agen?` · ${agenLabel(p.agen)}`:""}${p.line===true?" · vers Alérame":(p.line==="nom"?" · lignée du nom":"")}</span>
     <h2>${esc(p.group ? p.n : fullName(p))}</h2>
     <div class="years">${esc(years(p))}${p.b && p.b.p ? " · " + esc(p.b.p) : ""}</div>
@@ -2818,8 +2855,8 @@ function makePedigree(cfg){
       if (shown.length) spHtml = `<div class="sp">${shown.map(s => s.virtual ? `<b>⚭</b> ${esc(shortSp(s.n))}` : `<b>⚭</b> <a href="#" data-open="${s.id}">${esc(s.short || fullName(s))}</a>`).join("<br>")}</div>`;
       const flag = p.flag ? `<span class="flag">${esc(p.flag)}</span>` : (id===cfg.root ? `<span class="flag">point de départ</span>` : "");
       const place = p.b && p.b.p ? p.b.p.replace(/ \(.*\)/,"").replace(/^château de l’Estagnol, /,"").replace(/,.*$/,"") : (p.d && p.d.p && !/;/.test(p.d.p) ? p.d.p.replace(/ \(.*\)/,"").replace(/,.*$/,"") : "");
-      const av = p.face ? `<img class="av" src="${p.face}" alt="" loading="lazy">` : "";
-      el.innerHTML = `${flag}${av}<div class="nm${p.face?" withav":""}">${esc(p.group ? p.n : (p.short || fullName(p)))}</div><div class="dt">${esc(years(p))}${place ? " · " + esc(place) : ""}</div>${spHtml}`;
+      const av = avHtml(p);
+      el.innerHTML = `${flag}${av}<div class="nm${av?" withav":""}">${esc(p.group ? p.n : (p.short || fullName(p)))}</div><div class="dt">${esc(years(p))}${place ? " · " + esc(place) : ""}</div>${spHtml}`;
       el.addEventListener("click", e => { const a = e.target.closest("[data-open]"); if (a) { e.preventDefault(); e.stopPropagation(); openFiche(a.dataset.open); return; } openFiche(id); });
       el.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" ") { e.preventDefault(); openFiche(id);} });
       world.appendChild(el); nodeEls[id] = el;
