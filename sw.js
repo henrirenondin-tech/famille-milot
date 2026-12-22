@@ -1,7 +1,7 @@
 /* Famille Milot — service worker : consultation hors ligne après une première visite.
    index.html et map_data.js : réseau d'abord (pour recevoir les mises à jour), cache en secours ;
    images et icônes : cache d'abord. */
-const VERSION = "milot-v11";
+const VERSION = "milot-v12";
 const CORE = ["./", "./index.html", "./map_data.js", "./manifest.json", "./img/icon-180.png", "./img/icon-192.png", "./img/icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting()));
